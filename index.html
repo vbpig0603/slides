@@ -17,12 +17,14 @@
     .icon { font-size: 40px; }
     h1 { font-size: 20px; margin: 8px 0 4px; color: var(--accent); font-weight: 600; }
     p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
-    input[type=password] { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 10px;
+    #pw { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 10px;
       border: 1px solid var(--line); background: var(--bg); color: var(--text); outline: none; }
-    input[type=password]:focus { border-color: var(--accent); }
+    #pw:focus { border-color: var(--accent); }
     button { width: 100%; margin-top: 12px; font: inherit; font-size: 16px; font-weight: 600; padding: 12px; border: 0;
       border-radius: 10px; background: var(--accent); color: var(--surface); cursor: pointer; }
     button:disabled { opacity: .6; cursor: wait; }
+    .show { display: flex; align-items: center; gap: 6px; justify-content: flex-start; margin-top: 10px; font-size: 14px; color: var(--muted); cursor: pointer; }
+    .caps { color: var(--accent-2); font-size: 13px; margin-top: 6px; text-align: left; }
     .err { color: var(--err); font-size: 14px; min-height: 20px; margin-top: 10px; }
   </style>
 </head>
@@ -31,12 +33,15 @@
     <div class="icon">🔒</div>
     <h1>請輸入密碼</h1>
     <p>這份內容已加密保護</p>
-    <input id="pw" type="password" placeholder="密碼" autofocus required />
+    <input id="pw" type="password" placeholder="密碼" autofocus required
+      autocapitalize="off" autocorrect="off" spellcheck="false" />
+    <label class="show"><input type="checkbox" id="showpw" /> 顯示密碼</label>
+    <div class="caps" id="caps" hidden>⚠️ 大寫鎖定（Caps Lock）已開啟</div>
     <button id="go" type="submit">解鎖</button>
     <div class="err" id="err" role="alert"></div>
   </form>
   <script>
-    const P = {"v":1,"iter":600000,"salt":"lyzIr/DGSOGkVXHTGt8exQ==","iv":"TOZ8sTSJwTK8zLnP","ct":"FU8uKmy4fDW/6SjguhTW6+snOCVgSr7b7B4V24VGxMNJMtQA1wv00zhX+cTLi92Q93VnTrEGI5xdtcVXWDb/y1f9EBiCh7inb3t1MAKfgz29dlZzqkbcpMnTR6EcXWAkFUsWpmYsvECdgSN7YnMfxxG4btDAMouUxPAe8xFSxVUnhPModF+lnySNlTP5ECZafr6jgp4cmeQQs+QHAeHLdp8CILbbwoeaodHthnEtogpt6EmttKQlb5vvaiILMokavWY0WdHEg3JDm4eTDwyvFVJPpSY5suHMNxqOv8oTgLVYdWgjJc0+1Ydq/ZWGAW+t0X9CPDclfNVCQ90gO7JTskxIFPdVO52wsTxjpxEsrCycGzB4d5Zd59eAHfhm6HOqqtvw1DtOCyWlt9aKaVmwiNnCLywVF7br1ojpCOPYaZKJcNmKGZQ6ufnIaIeqF5B1lYBE9/t5cDgD1fhFead84lSvtp4b09HDfBTjQSFyKgPM//DgeKj7hnvgbHzp+070dLsmFSt9+noY1xXoU+ZXRJfUi+B9IdjtZgWP3aUQJAUkSOGz5kazyMwUQWmMlWtat/I+TgllKE3aHpqapvY3oGVV9H2LYpNioJeAJENAgYSp5IN4ZTa9bN98nHqzvcIh5ygdkVn/hgXy9moHB74IcodSASNOafG+Qv26hWCrrpYv09haPG0+cw8wQwX8Hy92IfUfkjfHEMu0deirXMY5goB7U7GocbFrALCGHdbwS7+4eoAGCZtGqsajJNt8SR/FU3rHje/5pVlqNR0b5CfW298nIkczSGxtzkois14WbmN9rZS3pFc7b6Mq2AIucdbNw/cwwqHB3IryViy0QWHoYeXwcLwqOGMZY00TYklJavYbFymjRKxU/+0xTAINqIdbYYmyMeHWE+jFddSDD9MGOt/y6j5dUzqZLEmDHXHUK0gk2RA9blSgHBeuSxMkL4MyhwtAiVTDPFgvR9c7K2LXxgk4vmVY62ofhKLiN+e+/nwBf5wJWgqVPFoZnxF4GGbisVsdEghbiSifCznZFNc1h1KRHLWI65a/lKQ+3gxLGj12MDk3bDIHnap0A/62EC24ckeIqktyWVHrS93vWxxS0mugMOiMrSo4dtFzo/vb+Ut8z/yxh47C9YxqoNyRppLIN/ETAhvRwdenY+UOj7ND4CGB+E4Aapl8odvXCeFmhDl2eKvP+C0txywslIhKtyZESzI/kRkPyVid"};
+    const P = {"v":1,"iter":600000,"salt":"rpLd6cZXBZ/vCfTAcVQNMA==","iv":"pMccpFeiQOUCgaIO","ct":"waSSRJOeLl2rSX2fJo0MOhhgm/HxUiWNsrCnAc1QXNE6yrJvXmtiFBGeNiEQS1jpuXQ08qml/FpVty3g3TVAMH36qXIF83rfUewmAXcuwgC3ZaKEjtXsdffAM1l+1o39jfEjE9k9IMYJVbJ4t3IuR3eEtxsCwcUPSmTky6eWkep+58WUvzacikW+W9Ej+6d9bcuam17tt3DTqO09o4CJwlSrS/wf8XiB9KSVEi0CT7P6G3IxUjfbqF2F2bBMtQyeRHO9lm7jQtF9eNXQRnf0j+2fSHt2WcNwULhgVnDX+Mzua3DJHGHUpQyU/LOP2SBc1r1ckQpmyQwIN0ftmqITTOKheJW0OnabOe5Dz/GpS6aeGUe38M0lmYyuXu5b899v2WvmRNA5PLCNBbRWp9f+sShmbaF60NRo2EFCFQq6s/tuqzBEf1vyuNfKH7BPQ1uUSpQs6wpn3yYOAkbSE4KkfhW8Jw5RjlGyuXscq+Tp3uNGg2VVHXSUDGtYUYfvaLjECFqTKW0BbNuDGl0unJ95RWdk2C5czfxRCWP+wdKijvq0wCKZkoZXSFGkDbYSiqzMDK3/7Qmsm94KzPbSlRu19HnENT3jnjT0wA5+InyF6/2rd3IkcbK+Tk/qkRLiWscOi7GKEUED/XewnGw0nwgVr7yqx8MhawdZO4lHfcbhGPBQem7i8gYW8Eeit52XlbMoA2lYwZuRyZfS4zZShCCySOqZxcPjYSuJfzBzRFu+53SUoYD+dSYI9+bwedaVZCML7X1U4uumZ7oQAbHJixZp1krsKQvVNRJIZcXFpoMSLeRKrqoCU2kW1r+O7LLX8V04jSkZLP0xBBNi+D74aevwAK7bTeapitu53UIkIOoFV6Xfc9oT4ZmACc0UXFpJIAZGf70Y3Ou/ipTnPLt1KjTCa61G2G3TA5Zan2cN0IZ7EW9+dc6oyktGC76jqmlGIRuGiFD5xCkpdAWVPKKu+hQzol6bU/INrT7eoIi4AFCwbot5+fkiPv53Bd0yWGcFFfXoSkn2z+UFJSz+32rD2sNsVnfn9OPL8PBto12lntFj0AMa+hVYSNJF4U9xWi8H1OD7nW5OSNsxWL7l0YqEauYH+OKqxjKqnoETeFjnExzWPF0Z0O7X2mfZKYEcp4PiVKjtzRRsUQWaqQa/Pnove75CFldwR6DuQL0VD26MpO3IGZVgWJrAoOP3GhapZgoDmygLBgx0CtL/ZW2b"};
     const CACHE = "deck-key";
     const u8 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
     const subtle = crypto.subtle;
@@ -66,6 +71,12 @@
       try { show(await open(Uint8Array.from(c.raw))); }
       catch { sessionStorage.removeItem(CACHE); form.style.visibility = ""; }
     })();
+
+    const pwEl = document.getElementById("pw");
+    document.getElementById("showpw").addEventListener("change", (e) => { pwEl.type = e.target.checked ? "text" : "password"; pwEl.focus(); });
+    const capsCheck = (e) => { if (e.getModifierState) document.getElementById("caps").hidden = !e.getModifierState("CapsLock"); };
+    pwEl.addEventListener("keydown", capsCheck);
+    pwEl.addEventListener("keyup", capsCheck);
 
     document.getElementById("f").addEventListener("submit", async (e) => {
       e.preventDefault();
