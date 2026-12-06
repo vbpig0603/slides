@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Slides</title>
+  <style>
+    :root { --bg: #f2eedf; --surface: #fbf8ef; --text: #2d2b25; --muted: #6e6a5c; --accent: #3a7055; --accent-2: #d4883a; --line: #ddd5bd; --err: #b5482f; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1f3a2d; --surface: #284a39; --text: #f4efdf; --muted: #c3c9b4; --accent: #f0c27a; --line: #3d634f; --err: #ff9a80; } }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { background: var(--bg); color: var(--text); font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+      display: grid; place-items: center; padding: 16px; }
+    form { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 32px 28px; box-shadow: 0 16px 40px -24px rgba(80, 60, 20, .35); text-align: center; }
+    .icon { font-size: 40px; }
+    h1 { font-size: 20px; margin: 8px 0 4px; color: var(--accent); font-weight: 600; }
+    p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    input[type=password] { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--text); outline: none; }
+    input[type=password]:focus { border-color: var(--accent); }
+    button { width: 100%; margin-top: 12px; font: inherit; font-size: 16px; font-weight: 600; padding: 12px; border: 0;
+      border-radius: 10px; background: var(--accent); color: var(--surface); cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .err { color: var(--err); font-size: 14px; min-height: 20px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <form id="f" autocomplete="off">
+    <div class="icon">🔒</div>
+    <h1>請輸入密碼</h1>
+    <p>這份內容已加密保護</p>
+    <input id="pw" type="password" placeholder="密碼" autofocus required />
+    <button id="go" type="submit">解鎖</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <script>
+    const P = {"v":1,"iter":600000,"salt":"pZAZaod/JFzn5Gi1Equ+yg==","iv":"5oBSY6Mc8txCfoT9","ct":"W6AtOIRV+xNjmMlbeAwV1E88K4ejWXe2iahfbGxkmtZvD7EfNssqYW2T/SC69zkrWOeE96GxUbDXhAMI2//DushJWNXYFfidagpboYPFCw06MYefSdxWFPhl+n9fPaSyob4rzsD6KHVnfod4T2NSoPBc87JinKEQ/OVFyLcMsaKl1sKKL6zRwngLillcPDxjGCkuylCmYASW6dDgGolwx1qzJlKZIwUmlIgYxnIKawN76HAtTjtq638R5dijRMXFM4K/PSsoQI0XKfKJ298pujohonzSh0t3j8I1r+X7NkM+WPfo0c8BZ+S9onq/RAG5ATPQq+oqGNT1zlPFuu+Wzlx+qu6YjtEU0x11L01/R+B4KLG0oy2SRMI5d3q2SzIcC8owDsTd1uba02kk45Q5mp9c6wDeI/qf5Q6SBKRQjpGJ1kh6o922LH/VyJoHxt6jQScVX2NjHM/tayTrvvclnxFBauMnvDUAl3PtZk85fOGm/SbTxpcUtmZB6LvuLLe4BupOhhssa8EfK0ewxfPpLRcDs0ID0w3dck9CzcrVfOvvRrssRmhJS+AFqCTkOxqJNuye5ti9egCglQ3ZNaZaXcdDE7j2QvRKJ4dUNRkOkVJmnhtCfgkZ9rNG4Jx3DhovlleYXSAB64OReIo5HlaXK61Jf/hrot6QQOA+qW9BrdWOEka/hTQuQ9FsbuH+AzBxSPllvXf53cNesAzx+DKGZVozkLQGmSElfyvdi/YiKEca++uqGMpmrOiNnBp7Mzlne00QZlFi2uETamL6T7f/mYdQi+R2dGs8impq0rfsibKZpyUxIcg0wCOMzWr/JelqUnv2EYy/T9RZLTuMFdU7wAzLiIIZr9rWGI8STMSifrcvljG9qKrelXbRwQmLaGvA7gsvk1GO5qc/qfVJZyidJCkmBMCklM4vtx+o7cK3ggBJC43Ui0DX/Wv9K6HK+zdTRYa4IduJ3xKn4WTLWIXjMfgD/5TkD2pICP+x7532jCroPjSBfTFj/pjJpv7Spmx07S/ScJnenjsuEH5bJBjeD5ARbLJxa1BABcbkz8zddMFEsE3+tdPROAstL9/igPmbQukWhbEnSxhyumlREWbshhCS8IOU9OdZh8TUKILV2VMJjxnYR7JXrFZ+ebuxhjM0FuYr/q57EQgpcWmWKFYArvPd77w3zlJf4XTy5PykvAxSoLf8FJDMRDPAvC6ifQFWFYDR/3WLC7As"};
+    const CACHE = "deck-key";
+    const u8 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    const subtle = crypto.subtle;
+
+    async function deriveRaw(pw) {
+      const base = await subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+      const key = await subtle.deriveKey({ name: "PBKDF2", salt: u8(P.salt), iterations: P.iter, hash: "SHA-256" },
+        base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+      return new Uint8Array(await subtle.exportKey("raw", key));
+    }
+    async function open(raw) {
+      const key = await subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+      const plain = await subtle.decrypt({ name: "AES-GCM", iv: u8(P.iv) }, key, u8(P.ct));
+      return new TextDecoder().decode(plain);
+    }
+    function show(html) { document.open(); document.write(html); document.close(); }
+
+    // 同一個分頁解鎖過就免重輸（只存在 sessionStorage，關掉分頁即清除）
+    (async () => {
+      let c = null;
+      try { c = JSON.parse(sessionStorage.getItem(CACHE) || "null"); } catch {}
+      if (!c || c.salt !== P.salt) return;
+      const form = document.getElementById("f");
+      form.style.visibility = "hidden";
+      // 等頁面解析完成，document.open() 才會真正取代整頁（解析中呼叫會被忽略）
+      if (document.readyState === "loading") await new Promise((r) => addEventListener("DOMContentLoaded", r, { once: true }));
+      try { show(await open(Uint8Array.from(c.raw))); }
+      catch { sessionStorage.removeItem(CACHE); form.style.visibility = ""; }
+    })();
+
+    document.getElementById("f").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("go"), err = document.getElementById("err");
+      btn.disabled = true; btn.textContent = "解鎖中…"; err.textContent = "";
+      try {
+        const raw = await deriveRaw(document.getElementById("pw").value);
+        const html = await open(raw);
+        try { sessionStorage.setItem(CACHE, JSON.stringify({ salt: P.salt, raw: [...raw] })); } catch {}
+        show(html);
+      } catch {
+        err.textContent = "密碼不正確";
+        btn.disabled = false; btn.textContent = "解鎖";
+      }
+    });
+  </script>
+</body>
+</html>
